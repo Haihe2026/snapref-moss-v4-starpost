@@ -222,6 +222,7 @@ function sync(){stopSound();if(!audio||!running||$('sound').getAttribute('aria-p
  const b=audio.createBuffer(2,Math.ceil((last+1)/24*32000),32000)
  const l=b.getChannelData(0),r=b.getChannelData(1)
  function note(t,f,v,d,x=.5,metal=false){
+  f=440*2**((f-69)/12)
   let start=round(t*32000)
   for(let i=start;i<min(l.length,start+d*32000);i++){
    let u=(i-start)/32000,a=T*f*u
